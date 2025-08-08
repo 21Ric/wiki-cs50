@@ -1,0 +1,14 @@
+{% extends "encyclopedia/layout.html" %}
+{% block title %}Create New Page{% endblock %}
+
+{% block body %}
+<h1>Create a New Page</h1>
+{% if error %}
+    <div style="color:red;">The page "{{ title }}" already exists!</div>
+{% endif %}
+<form action="{% url 'create' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
